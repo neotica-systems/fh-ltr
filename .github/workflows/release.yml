@@ -1,0 +1,39 @@
+name: Release Font
+
+on:
+  push:
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish FHLTR-Regular.ttf
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install font build dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-fonttools python3-shapely
+
+      - name: Build FHLTR-Regular.ttf & checksums
+        run: |
+          /usr/bin/python3 scripts/build-font.py --spec fh_ltr_2016_spec.json --out dist/FHLTR-Regular.ttf
+          cp fh_ltr_2016_spec.json dist/fh_ltr_2016_spec.json
+          (cd dist && sha256sum FHLTR-Regular.ttf fh_ltr_2016_spec.json > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: FH-LTR ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/FHLTR-Regular.ttf
+            dist/fh_ltr_2016_spec.json
+            dist/SHA256SUMS.txt
