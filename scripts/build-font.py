@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
 """Compile FH-LTR 2016 canonical stroke specification into a static,
 FreeType 2.3 / Android 1.6-compatible TrueType font (FHLTR-Regular.ttf).
 

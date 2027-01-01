@@ -37,3 +37,17 @@ Requires Python 3 with `fonttools` and `shapely`:
 ```bash
 python3 scripts/build-font.py --spec fh_ltr_2016_spec.json --out dist/FHLTR-Regular.ttf
 ```
+
+---
+
+## License
+
+FH-LTR 2016 — the specification (`FH_LTR_2016_SPEC.md`, `fh_ltr_2016_spec.json`), SVG glyph
+artwork (`glyphs/*.svg`), font build script (`scripts/build-font.py`), and generated
+`FHLTR-Regular.ttf` font — are original works by Neotica Systems licensed under the
+**GNU General Public License v2.0 only (GPL-2.0-only)**. See [`LICENSE`](LICENSE).
+
+You may use, modify, and redistribute them under GPL-2.0 terms. Redistributions (including
+custom ROMs bundling `FHLTR-Regular.ttf`) must keep the license notice and provide
+corresponding source (linking to this repository is sufficient if unmodified); modified
+versions must remain under GPL-2.0-only.
