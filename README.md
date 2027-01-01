@@ -11,7 +11,7 @@ Consumed across the **Neotica Retro Ecosystem**:
 ## Contents
 
 - [`FH_LTR_2016_SPEC.md`](FH_LTR_2016_SPEC.md) — Human-readable glyph registry (`U+E000`–`U+E041`) and grid rules.
-- [`fh_ltr_2016_spec.json`](fh_ltr_2016_spec.json) — Machine-readable stroke polylines, composition rules (`ng -> c_ng`, combining above vowels, full-size word-initial vowel glyphs with the `s_i_init` top-right second-vowel rule, punctuation map), and PUA mappings.
+- [`fh_ltr_2016_spec.json`](fh_ltr_2016_spec.json) — Machine-readable stroke polylines, composition rules (`ng -> c_ng`, combining vowels above consonants only, full-size word-initial vowel glyphs, no vowel stacking, punctuation map), and PUA mappings.
 - `glyphs/*.svg` — 34 canonical `100×100` SVG glyph files.
 - `scripts/build-font.py` — Compiles `fh_ltr_2016_spec.json` into a static, non-composite `glyf` TrueType font (`dist/FHLTR-Regular.ttf`) compatible with Android 1.6 Donut / FreeType 2.3 through modern Android, Linux, macOS, and Windows.
 
@@ -19,7 +19,14 @@ Consumed across the **Neotica Retro Ecosystem**:
 
 - Adds full-size word-initial vowel glyphs `s_a_init`, `s_i_init`, `s_e_init`, `s_o_init` alongside `s_u_init` (A, I, E, O, U at the start of a word).
 - Removes legacy `s_carrier` and `s_e_full` glyphs (superseded by the five initial-vowel glyphs).
-- A vowel following initial `s_i_init` sits top-right in the next floating mark slot; other second vowels after an initial vowel stack directly above it.
+
+### v0.2.1 spec revision
+
+- **No vowel stacking:** a vowel can combine only directly after a consonant base. A vowel following any vowel (combining mark or full-size initial-vowel glyph) cannot stack and uses its full-size initial-vowel glyph instead.
+  - `b + a + i` → `c_b + v_a + s_i_init`
+  - `a + i` → `s_a_init + s_i_init`
+  - `i + a` → `s_i_init + s_a_init`
+- `fh_ltr_2016_spec.json` composition rules updated: `vowel_attachment_context: "after_consonant_only"`, `vowel_stacking: "disallowed"`, `vowel_after_vowel_mode: "full_initial_vowel_glyph"`, `mid_word_hiatus_mode: "full_initial_vowel_glyph"`; the `init_vowel_second_vowel_position` rule was removed. Glyphs and the built font are unchanged from v0.2.0.
 
 ---
 
