@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-font:
+    name: Validate Spec & Build FHLTR-Regular.ttf
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install font build dependencies
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-fonttools python3-shapely
+
+      - name: Validate JSON spec, SVGs & build font
+        run: |
+          /usr/bin/python3 -m py_compile scripts/build-font.py
+          /usr/bin/python3 scripts/build-font.py --spec fh_ltr_2016_spec.json --out dist/FHLTR-Regular.ttf
+          /usr/bin/python3 - <<'PY'
+          import json, os, xml.etree.ElementTree as ET
+          spec = json.load(open("fh_ltr_2016_spec.json", encoding="utf-8"))
+          assert len(spec["glyphs"]) == 32
+          for g in spec["glyphs"]:
+              svg_path = os.path.join("glyphs", g["id"] + ".svg")
+              assert os.path.isfile(svg_path), f"Missing {svg_path}"
+              ET.parse(svg_path)
+          print("Verified 32 SVGs and spec JSON cleanly.")
+          PY
+
+      - name: Upload built font artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: FHLTR-Regular-ttf
+          path: dist/FHLTR-Regular.ttf
+          retention-days: 30
