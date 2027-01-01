@@ -4,6 +4,7 @@ Generated directly from your handwritten strokes in FH-LTR 2016 Glyph Studio.
 
 - **Script Type**: Left-to-right Abugida (consonant + combining vowel diacritic above)
 - **Grid**: `100x100` viewBox, diacritic zone `y=6..24`, consonant zone `y=34..86`, stroke width `6`
+- **Word-Initial Vowels (AIUEO)**: Any vowel at the start of a word emits its full consonant-sized glyph (`s_a_init` U+E037, `s_i_init` U+E038, `s_u_init` U+E035, `s_e_init` U+E036, `s_o_init` U+E000); a second vowel right after `A/U/E/O` stacks directly **on top** (e.g. *air*, *uang*), **except** after initial `I` (`s_i_init`), where the second vowel sits at the **top-right** in the next floating mark slot (e.g. *ia*, *ion*).
 - **Digraph**: `n + g` → `c_ng` (`U+E015`)
 - **Punctuation**: `.` → `p_period` (`U+E040`), `,` → `p_comma` (`U+E041`)
 
@@ -40,6 +41,8 @@ Generated directly from your handwritten strokes in FH-LTR 2016 Glyph Studio.
 | `u` | `v_u` | `U+E034` | Starter | `glyphs/v_u.svg` |
 | `.` | `p_period` | `U+E040` | Starter | `glyphs/p_period.svg` |
 | `,` | `p_comma` | `U+E041` | Starter | `glyphs/p_comma.svg` |
+| `A` | `s_a_init` | `U+E037` | Starter | `glyphs/s_a_init.svg` |
+| `I` | `s_i_init` | `U+E038` | Hand-drawn | `glyphs/s_i_init.svg` |
 | `U` | `s_u_init` | `U+E035` | Starter | `glyphs/s_u_init.svg` |
-| `O` | `s_carrier` | `U+E000` | Starter | `glyphs/s_carrier.svg` |
-| `E` | `s_e_full` | `U+E036` | Starter | `glyphs/s_e_full.svg` |
+| `E` | `s_e_init` | `U+E036` | Starter | `glyphs/s_e_init.svg` |
+| `O` | `s_o_init` | `U+E000` | Starter | `glyphs/s_o_init.svg` |

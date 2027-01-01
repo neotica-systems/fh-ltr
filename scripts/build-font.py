@@ -5,7 +5,7 @@ FreeType 2.3 / Android 1.6-compatible TrueType font (FHLTR-Regular.ttf).
 Design properties:
   - Pure TrueType quadratic simple contours (glyf, zero composites, no variable
     or color tables) so Android 1.6-2.3 FreeType 2.3 + Skia renders cleanly.
-  - Only 33 glyphs (.notdef + 32 FH-LTR PUA codepoints U+E000..U+E041),
+  - Only 36 glyphs (.notdef + space + 34 FH-LTR PUA codepoints U+E000..U+E041),
     consuming minimal Skia 16-bit glyph ID budget on NeoticaOS.
   - Combining vowel diacritics (U+E030..U+E034) use zero advance width with
     negative left sidebearing centered over the preceding consonant's advance,
@@ -206,9 +206,9 @@ def build_font(spec_path, out_path):
         {
             "familyName": "FH-LTR",
             "styleName": "Regular",
-            "uniqueFontIdentifier": "NeoticaSystems:FH-LTR-Regular:2016",
+            "uniqueFontIdentifier": "NeoticaSystems:FH-LTR-Regular:2016:2.0",
             "fullName": "FH-LTR Regular",
-            "version": "Version 1.000",
+            "version": "Version 2.000",
             "psName": "FHLTR-Regular",
             "manufacturer": "Neotica Systems",
             "description": "FH-LTR 2016 canonical abugida script font (PUA U+E000..U+E041)",

@@ -28,12 +28,19 @@ jobs:
           /usr/bin/python3 - <<'PY'
           import json, os, xml.etree.ElementTree as ET
           spec = json.load(open("fh_ltr_2016_spec.json", encoding="utf-8"))
-          assert len(spec["glyphs"]) == 32
-          for g in spec["glyphs"]:
-              svg_path = os.path.join("glyphs", g["id"] + ".svg")
-              assert os.path.isfile(svg_path), f"Missing {svg_path}"
-              ET.parse(svg_path)
-          print("Verified 32 SVGs and spec JSON cleanly.")
+          glyphs = spec["glyphs"]
+          expected = {g["id"] for g in glyphs}
+          assert len(glyphs) == 34, f"Expected 34 glyphs, got {len(glyphs)}"
+          assert len(expected) == len(glyphs), "Duplicate glyph ids in spec"
+          codepoints = [g["codepoint"] for g in glyphs]
+          assert len(set(codepoints)) == len(codepoints), "Duplicate codepoints in spec"
+          actual = {f[:-4] for f in os.listdir("glyphs") if f.endswith(".svg")}
+          assert actual == expected, (
+              f"SVG/spec mismatch: missing={sorted(expected - actual)} extra={sorted(actual - expected)}"
+          )
+          for g in glyphs:
+              ET.parse(os.path.join("glyphs", g["id"] + ".svg"))
+          print(f"Verified {len(glyphs)} SVGs and spec JSON cleanly.")
           PY
 
       - name: Upload built font artifact
