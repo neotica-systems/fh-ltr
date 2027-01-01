@@ -11,6 +11,7 @@ Consumed across the **Neotica Retro Ecosystem**:
 ## Contents
 
 - [`FH_LTR_2016_SPEC.md`](FH_LTR_2016_SPEC.md) — Human-readable glyph registry (`U+E000`–`U+E041`) and grid rules.
+- [`docs/MODERN_ZALAN_SPEC.md`](docs/MODERN_ZALAN_SPEC.md) — Modern Zalan language specification (Clazan & Metrazan registers) for FH-LTR 2016 `v0.2.1`.
 - [`fh_ltr_2016_spec.json`](fh_ltr_2016_spec.json) — Machine-readable stroke polylines, composition rules (`ng -> c_ng`, combining vowels above consonants only, full-size word-initial vowel glyphs, no vowel stacking, punctuation map), and PUA mappings.
 - `glyphs/*.svg` — 34 canonical `100×100` SVG glyph files.
 - `scripts/build-font.py` — Compiles `fh_ltr_2016_spec.json` into a static, non-composite `glyf` TrueType font (`dist/FHLTR-Regular.ttf`) compatible with Android 1.6 Donut / FreeType 2.3 through modern Android, Linux, macOS, and Windows.
@@ -30,6 +31,12 @@ Consumed across the **Neotica Retro Ecosystem**:
 
 ---
 
+## Modern Zalan
+
+[`docs/MODERN_ZALAN_SPEC.md`](docs/MODERN_ZALAN_SPEC.md) documents **Modern Zalan** — a constructed Austronesian language written in FH-LTR 2016 (`v0.2.1`) with two mutually intelligible registers: **Clazan** (classic, rural, archival) and **Metrazan** (urban, digital, speed-focused). It covers phonology and FH-LTR orthography, grammar contrasts, shared core vocabulary, the full dialect lexicon, and parallel example sentences/dialogue typable with `NeoticaKeyboard`.
+
+---
+
 ## Building the Font Locally
 
 Requires Python 3 with `fonttools` and `shapely`:
@@ -42,7 +49,7 @@ python3 scripts/build-font.py --spec fh_ltr_2016_spec.json --out dist/FHLTR-Regu
 
 ## License
 
-FH-LTR 2016 — the specification (`FH_LTR_2016_SPEC.md`, `fh_ltr_2016_spec.json`), SVG glyph
+FH-LTR 2016 — the specification (`FH_LTR_2016_SPEC.md`, `docs/MODERN_ZALAN_SPEC.md`, `fh_ltr_2016_spec.json`), SVG glyph
 artwork (`glyphs/*.svg`), font build script (`scripts/build-font.py`), and generated
 `FHLTR-Regular.ttf` font — are original works by Neotica Systems licensed under the
 **GNU General Public License v2.0 only (GPL-2.0-only)**. See [`LICENSE`](LICENSE).
